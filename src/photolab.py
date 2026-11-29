@@ -1,7 +1,4 @@
 import numpy as np
-import matplotlib.pyplot as plt
-
-img = plt.imread("../images/input/photo.jpg").copy()
 
 def crop(img, top, bottom, left, right):
     '''
@@ -15,3 +12,15 @@ def crop(img, top, bottom, left, right):
     '''
 
     return img[top:bottom, left:right, :].copy()
+
+
+def flip_v(img):
+    '''
+    Flip an image upside down (mirror top <-> bottom).
+
+    Reverses the order of the rows (axis 0); columns and channels
+    stay the same. Output has the same shape as `img`.
+
+    Returns a copy, so changing the result never changes 'img'
+    '''
+    return img[::-1, :, :].copy()

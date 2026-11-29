@@ -24,3 +24,14 @@ def flip_v(img):
     Returns a copy, so changing the result never changes 'img'
     '''
     return img[::-1, :, :].copy()
+
+def flip_h(img):
+    '''
+    Mirror an image left <-> right.
+
+    Reverses the order of the columns (axis 1) in every row; rows and
+    channels stay the same. Output has the same shape as `img`.
+
+    Returns a copy, so changing the result never changes `img`.
+    '''
+    return img[:, ::-1, :].copy()

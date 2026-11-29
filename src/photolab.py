@@ -35,3 +35,18 @@ def flip_h(img):
     Returns a copy, so changing the result never changes `img`.
     '''
     return img[:, ::-1, :].copy()
+
+def red_only(img):
+    '''
+    Keep only the red channel of an image.
+
+    Sets green and blue (channels 1 and 2) to 0 for every pixel; red
+    stays unchanged. Output has the same shape and dtype as `img`, and
+    the image looks red-tinted.
+
+    Always returns a copy: this function writes values, so it works on
+    a copy to make sure `img` is never modified.
+    '''
+    out = img.copy()
+    out[:, :, (1, 2)] = 0
+    return out[:, :, :]

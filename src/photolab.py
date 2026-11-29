@@ -50,3 +50,23 @@ def red_only(img):
     out = img.copy()
     out[:, :, (1, 2)] = 0
     return out[:, :, :]
+
+def rotate_90(img, clockWise=True):
+    '''
+    Rotate an image by 90 degrees.
+
+    Swaps the row and column axes (a transpose of axes 0 and 1, channels
+    stay last), then flips: columns for clockwise, rows for
+    counter-clockwise. An image of shape (H, W, channels) becomes
+    (W, H, channels).
+
+    clockwise: True turns the image right, False turns it left.
+
+    Returns a copy (the flip functions copy), so changing the result
+    never changes `img`.
+    '''
+    out = img.copy()
+    if clockWise:
+        return flip_h(out.swapaxes(0, 1))
+    else:
+        return flip_v(out.swapaxes(0, 1))

@@ -2,3 +2,6 @@
 
 Every function takes an image array and returns a new image array.
 """
+
+import numpy as np
+
